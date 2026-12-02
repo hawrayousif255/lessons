@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Playtime! A 1-minute lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1c9;--panel:#ffffff;--ink:#3b2a14;--accent:#ff6b57;--teal:#14a38b;--bar:#f3d98d;--chip:#ffe08a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1f10;--panel:#3a2b17;--ink:#fff2d6;--accent:#ff8a78;--teal:#3cd1b6;--bar:#5a4526;--chip:#6a5126}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",Verdana,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.4rem;font-weight:800;margin:4px 0 10px;text-align:center}
+.stage{background:var(--panel);border-radius:28px;border:4px solid var(--accent);padding:18px 12px 12px;text-align:center;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.count{background:var(--chip);border-radius:99px;padding:2px 16px;font-weight:800}
+.pic{font-size:clamp(92px,26vw,150px);line-height:1.1;margin:8px 0;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+.pic.go{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both,wig 1.2s .6s ease-in-out infinite}
+.word{font-size:clamp(2.2rem,10vw,3.4rem);font-weight:800;color:var(--accent);line-height:1.1}
+.word span{display:inline-block;animation:drop .35s both}
+.sent{font-size:1.35rem;font-weight:600;margin-top:8px;min-height:2em}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;width:100%}
+.grid b{font-size:clamp(34px,9vw,52px);animation:pop .5s both}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes wig{50%{transform:rotate(6deg) translateY(-6px)}}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}to{transform:none;opacity:1}}
+.bar{height:12px;background:var(--bar);margin:14px 4px 0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal)}
+.time{text-align:center;font-weight:600;margin-top:6px;opacity:.8}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:99px;padding:8px 22px;background:var(--accent);color:#fff;cursor:pointer}
+button.alt{background:var(--panel);color:var(--ink);border:2px solid var(--accent)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Playtime! 🎈</h1>
+<div class="stage" id="stage" aria-live="polite"></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="time" id="time">0:00 / 1:00</div>
+<div class="ctl">
+<button id="play">▶ Play</button>
+<button class="alt" id="restart">↺ Restart</button>
+<button class="alt" id="snd">🔇 Sound: off</button>
+</div>
+</main>
+<script>
+var W=[['👗','dress up','I like to dress up.'],['🛼','roller-skate','I like to roller-skate.'],['🧩','do puzzles','I like to do puzzles.'],['🦸','comic books','I like comic books.'],['🧱','make things','I like to make things.'],['⭐','collect stickers','I like to collect stickers.'],['🎮','computer games','I like computer games.'],['🙈','hide and seek','I like to play hide and seek.'],['🎬','watch a film','I like to watch a film.'],['🧁','bake','I like to bake.']];
+var S=[{s:0,e:5,say:'Hello! It is playtime! Let\u2019s learn ten fun things to do.'}];
+W.forEach(function(w,i){S.push({s:5+i*4.5,e:9.5+i*4.5,w:w,n:i+1,say:w[1]+'. '+w[2]})});
+S.push({s:50,e:60,say:'What do you like to do at playtime? Tell a friend!'});
+var D=60,t=0,playing=false,last=0,cur=-1,sound=false;
+var st=document.getElementById('stage'),fill=document.getElementById('fill'),tm=document.getElementById('time'),pb=document.getElementById('play'),sb=document.getElementById('snd');
+function fmt(x){x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function speak(txt){try{if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.8;u.pitch=1.2;speechSynthesis.speak(u)}catch(e){}}
+function render(i){
+ var c=S[i],h;
+ if(i===0)h='<div class="pic go">🎈</div><div class="word">Playtime!</div><div class="sent">What do you like to do?</div>';
+ else if(c.w){
+  var l=c.w[1].split('').map(function(ch,k){return '<span style="animation-delay:'+(k*.05)+'s">'+(ch===' '?'&nbsp;':ch)+'</span>'}).join('');
+  h='<div class="count">'+c.n+' / 10</div><div class="pic go">'+c.w[0]+'</div><div class="word">'+l+'</div><div class="sent">'+c.w[2]+'</div>';
+ }else{
+  h='<div class="word">What do you like?</div><div class="grid">'+W.map(function(w,k){return '<b style="animation-delay:'+(k*.25)+'s">'+w[0]+'</b>'}).join('')+'</div><div class="sent">Tell a friend: \u201cI like to \u2026\u201d</div>';
+ }
+ st.innerHTML=h;
+}
+function show(i,say){if(i===cur)return;cur=i;render(i);if(say)speak(S[i].say)}
+function idx(x){for(var i=S.length-1;i>=0;i--)if(x>=S[i].s)return i;return 0}
+function ui(){fill.style.width=(t/D*100)+'%';tm.textContent=fmt(t)+' / 1:00'}
+function tick(n){
+ if(!playing)return;
+ t+=(n-last)/1000;last=n;
+ if(t>=D){t=D;playing=false;pb.textContent='▶ Play';ui();return}
+ show(idx(t),true);ui();requestAnimationFrame(tick);
+}
+pb.onclick=function(){
+ if(playing){playing=false;pb.textContent='▶ Play';try{speechSynthesis.cancel()}catch(e){}return}
+ if(t>=D){t=0;cur=-1}
+ playing=true;pb.textContent='⏸ Pause';last=performance.now();
+ if(cur>=0)speak(S[cur].say);
+ requestAnimationFrame(tick);
+};
+document.getElementById('restart').onclick=function(){
+ try{speechSynthesis.cancel()}catch(e){}
+ t=0;cur=-1;show(0,false);ui();
+ if(!playing)pb.click();else last=performance.now();
+};
+sb.onclick=function(){sound=!sound;sb.textContent=sound?'🔊 Sound: on':'🔇 Sound: off';if(sound&&playing&&cur>=0)speak(S[cur].say);else try{speechSynthesis.cancel()}catch(e){}};
+show(0,false);ui();
+</script>
+</body>
+</html>
