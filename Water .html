@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قطرة الماء المغامرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9f1ff;--panel:#ffffff;--ink:#0b3a5c;--blue:#1f8fe0;--ice:#bfe8ff;--sun:#ffc83d;--coral:#ff6b57;--bar:#b5dcf3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b2236;--panel:#12354f;--ink:#e8f6ff;--blue:#52b4ff;--ice:#7cc8f2;--bar:#244b68}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.3rem;font-weight:800;margin:4px 0 10px;text-align:center}
+.stage{background:var(--panel);border-radius:28px;overflow:hidden;border:3px solid var(--blue)}
+svg{display:block;width:100%;height:auto}
+.scene{display:none}.scene.on{display:block}
+.cap{min-height:5.6em;padding:12px 16px;font-size:1.2rem;line-height:1.7;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center}
+.tag{display:inline-block;background:var(--sun);color:#3a2a00;border-radius:99px;padding:2px 14px;font-weight:800;margin-inline-start:6px}
+.bar{height:10px;background:var(--bar);margin:12px 4px 0;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--coral)}
+.ctl{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:99px;padding:10px 22px;background:var(--blue);color:#fff;cursor:pointer}
+button.alt{background:var(--panel);color:var(--ink);border:2px solid var(--blue)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.time{text-align:center;font-weight:600;margin-top:8px;opacity:.8}
+.face .e{fill:#0b3a5c}
+.bob{animation:bob 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.wave{animation:wave .6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+@keyframes wave{to{transform:rotate(-25deg)}}
+.rise{animation:rise 2.6s linear infinite;transform-box:fill-box}
+.rise.b{animation-delay:.9s}.rise.c{animation-delay:1.7s}
+@keyframes rise{0%{transform:translateY(40px);opacity:0}30%{opacity:.9}100%{transform:translateY(-60px);opacity:0}}
+.pour{animation:pour 2s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes pour{to{transform:translateX(30px)}}
+.pop{animation:pop .5s ease-out both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.drip{animation:drip 1.2s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}
+.inflate{animation:inflate 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes inflate{from{transform:scale(.85)}to{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>قطرة الماء المغامرة 💧</h1>
+<div class="stage">
+<!-- 1 المقدمة -->
+<svg class="scene on" viewBox="0 0 400 260" aria-label="قطرة ماء تلوّح">
+<rect width="400" height="260" fill="#bfe8ff" opacity=".35"/>
+<circle cx="340" cy="50" r="28" fill="#ffc83d"/>
+<g class="bob face"><path d="M200 40 C250 110 275 140 275 175 a75 75 0 0 1 -150 0 C125 140 150 110 200 40Z" fill="#1f8fe0"/>
+<circle class="e" cx="175" cy="170" r="9"/><circle class="e" cx="225" cy="170" r="9"/>
+<circle cx="178" cy="167" r="3" fill="#fff"/><circle cx="228" cy="167" r="3" fill="#fff"/>
+<path d="M180 195 q20 20 40 0" stroke="#0b3a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<g class="wave"><path d="M270 165 q40 -30 55 -55" stroke="#1f8fe0" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+</svg>
+<!-- 2 صلب -->
+<svg class="scene" viewBox="0 0 400 260" aria-label="مكعب ثلج وصخرة وكتاب وقلم">
+<g class="pop"><rect x="30" y="90" width="100" height="100" rx="14" fill="#bfe8ff" stroke="#1f8fe0" stroke-width="5"/>
+<circle class="e" cx="63" cy="130" r="7" fill="#0b3a5c"/><circle cx="97" cy="130" r="7" fill="#0b3a5c"/>
+<path d="M65 158 q15 14 30 0" stroke="#0b3a5c" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<path class="pop" d="M165 190 l12 -50 40 -22 45 18 8 54z" fill="#8a8f98" stroke="#4d525a" stroke-width="5" stroke-linejoin="round"/>
+<g class="pop"><rect x="285" y="110" width="80" height="80" rx="6" fill="#ff6b57"/><rect x="295" y="110" width="8" height="80" fill="#c94533"/>
+<rect x="310" y="125" width="45" height="50" fill="#fff"/></g>
+<g class="pop"><rect x="150" y="215" width="120" height="14" rx="4" fill="#ffc83d" transform="rotate(-6 210 222)"/><path d="M270 212 l22 8 -20 14z" fill="#0b3a5c" transform="rotate(-6 210 222)"/></g>
+</svg>
+<!-- 3 سائل -->
+<svg class="scene" viewBox="0 0 400 260" aria-label="ماء في كوب وزجاجة">
+<g class="pour"><path d="M60 80 L110 80 L100 100 L70 100Z" fill="#1f8fe0"/></g>
+<path d="M60 120 h90 l-12 110 h-66z" fill="none" stroke="#0b3a5c" stroke-width="5" stroke-linejoin="round"/>
+<path d="M66 160 h78 l-8 66 h-62z" fill="#1f8fe0"/>
+<path d="M270 90 h40 v20 q30 18 30 50 v70 h-100 v-70 q30 -32 30 -50z" fill="none" stroke="#0b3a5c" stroke-width="5" stroke-linejoin="round" transform="translate(-30 0)"/>
+<path d="M210 175 q30 -10 70 0 v50 h-70z" fill="#1f8fe0" class="bob"/>
+<circle cx="190" cy="40" r="6" fill="#1f8fe0" class="drip"/><circle cx="215" cy="30" r="5" fill="#1f8fe0" class="drip" style="animation-delay:.5s"/>
+<ellipse cx="200" cy="244" rx="150" ry="8" fill="#1f8fe0" opacity=".25"/>
+</svg>
+<!-- 4 غاز -->
+<svg class="scene" viewBox="0 0 400 260" aria-label="بخار يتصاعد وبالون">
+<path d="M40 170 h110 v60 a12 12 0 0 1 -12 12 h-86 a12 12 0 0 1 -12 -12z" fill="#8a8f98"/>
+<path d="M55 170 h80 v14 h-80z" fill="#1f8fe0"/>
+<g fill="none" stroke="#7fb9dd" stroke-width="9" stroke-linecap="round">
+<path class="rise" d="M70 150 q-14 -20 0 -40 t0 -40"/><path class="rise b" d="M95 150 q-14 -20 0 -40 t0 -40"/><path class="rise c" d="M120 150 q-14 -20 0 -40 t0 -40"/></g>
+<g class="inflate"><ellipse cx="290" cy="110" rx="62" ry="72" fill="#ff6b57"/><path d="M290 182 l-9 12 h18z" fill="#ff6b57"/></g>
+<path d="M290 194 q-14 30 6 60" stroke="#0b3a5c" stroke-width="3" fill="none"/>
+<ellipse cx="268" cy="82" rx="10" ry="18" fill="#fff" opacity=".4"/>
+</svg>
+<!-- 5 التنمية المستدامة -->
+<svg class="scene" viewBox="0 0 400 260" aria-label="صنبور وأيقونة الهدف السادس">
+<path d="M40 70 h90 q30 0 30 30 v14 h-26 v-14 q0 -8 -8 -8 h-86z" fill="#8a8f98"/>
+<rect x="135" y="112" width="26" height="14" rx="3" fill="#6b7078"/>
+<circle class="drip" cx="148" cy="140" r="7" fill="#1f8fe0"/>
+<path d="M148 190 c14 20 20 30 20 38 a20 20 0 0 1 -40 0 c0 -8 6 -18 20 -38z" fill="#1f8fe0" class="bob"/>
+<rect x="230" y="40" width="140" height="170" rx="14" fill="#26bde2"/>
+<text x="300" y="130" text-anchor="middle" font-size="86" font-weight="800" fill="#fff" font-family="Cairo,Tahoma,sans-serif">6</text>
+<text x="300" y="168" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Cairo,Tahoma,sans-serif">مياه نظيفة</text>
+<text x="300" y="194" text-anchor="middle" font-size="16" font-weight="600" fill="#fff" font-family="Cairo,Tahoma,sans-serif">ونظافة صحية</text>
+</svg>
+<!-- 6 الخاتمة -->
+<svg class="scene" viewBox="0 0 400 260" aria-label="ثلاث بطاقات: ثلج وعصير وبالون">
+<g><rect x="20" y="50" width="110" height="140" rx="14" fill="#bfe8ff" stroke="#1f8fe0" stroke-width="4"/><rect x="50" y="85" width="50" height="50" rx="8" fill="#fff" stroke="#1f8fe0" stroke-width="4"/></g>
+<g><rect x="145" y="50" width="110" height="140" rx="14" fill="#ffe3a3" stroke="#ffc83d" stroke-width="4"/><path d="M175 82 h50 l-6 60 h-38z" fill="#ff9a3d"/><rect x="172" y="76" width="56" height="8" rx="3" fill="#0b3a5c"/></g>
+<g><rect x="270" y="50" width="110" height="140" rx="14" fill="#ffd0c8" stroke="#ff6b57" stroke-width="4"/><ellipse cx="325" cy="105" rx="24" ry="30" fill="#ff6b57"/><path d="M325 135 q-6 14 4 24" stroke="#0b3a5c" stroke-width="3" fill="none"/></g>
+<g id="ans" font-family="Cairo,Tahoma,sans-serif" font-weight="800" font-size="30" text-anchor="middle" fill="#0b3a5c">
+<text id="a1" x="75" y="232">؟</text><text id="a2" x="200" y="232">؟</text><text id="a3" x="325" y="232">؟</text></g>
+</svg>
+<div class="cap" id="cap" aria-live="polite"></div>
+</div>
+<div class="bar"><i id="fill"></i></div>
+<div class="time" id="time" dir="ltr">0:00 / 1:00</div>
+<div class="ctl">
+<button id="play">▶ تشغيل</button>
+<button class="alt" id="restart">↺ إعادة</button>
+<button class="alt" id="snd">🔇 الصوت: مغلق</button>
+</div>
+</main>
+<script>
+var S=[
+{s:0,e:8,tag:'المقدمة',t:'مرحبًا يا أصدقائي! أنا قطرة. هل تعلمون أنني أستطيع تغيير شكلي؟ تعالوا نكتشف!'},
+{s:8,e:20,tag:'مواد صلبة',t:'عندما أتجمد أصبح صلبة! المواد الصلبة لها شكل ثابت لا يتغير، مثل الصخرة والكتاب.'},
+{s:20,e:32,tag:'مواد سائلة',t:'وعندما أذوب أصبح سائلة! السائل يأخذ شكل الإناء الذي يوضع فيه، مثل الماء والعصير.'},
+{s:32,e:44,tag:'مواد غازية',t:'وعندما أسخن أتحول إلى بخار، فأصبح غازًا! الغاز ينتشر في كل مكان، مثل الهواء داخل البالون.'},
+{s:44,e:54,tag:'الهدف 6',t:'الماء ثمين جدًا، والكثير من الأطفال يحتاجون إلى ماء نظيف. فلنحافظ عليه! أغلق الصنبور، ولا تسرف في الماء.'},
+{s:54,e:60,tag:'سؤال',t:'من يخبرني: صلب أم سائل أم غاز؟ إلى اللقاء!'}];
+var D=60,t=0,playing=false,last=0,cur=-1,sound=false;
+var scenes=document.querySelectorAll('.scene'),cap=document.getElementById('cap'),fill=document.getElementById('fill'),tm=document.getElementById('time'),pb=document.getElementById('play'),sb=document.getElementById('snd');
+function fmt(x){x=Math.floor(x);return Math.floor(x/60)+':'+('0'+x%60).slice(-2)}
+function speak(txt){try{if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.85;u.pitch=1.3;speechSynthesis.speak(u)}catch(e){}}
+function show(i,say){
+ if(i===cur)return;cur=i;
+ scenes.forEach(function(s,k){s.classList.toggle('on',k===i)});
+ cap.innerHTML='<span><span class="tag">'+S[i].tag+'</span> '+S[i].t+'</span>';
+ if(say)speak(S[i].t);
+}
+function idx(x){for(var i=S.length-1;i>=0;i--)if(x>=S[i].s)return i;return 0}
+function ui(){
+ fill.style.width=(t/D*100)+'%';tm.textContent=fmt(t)+' / 1:00';
+ var rev=t>=57;
+ document.getElementById('a1').textContent=rev?'صلب':'؟';
+ document.getElementById('a2').textContent=rev?'سائل':'؟';
+ document.getElementById('a3').textContent=rev?'غاز':'؟';
+}
+function tick(n){
+ if(!playing)return;
+ t+=(n-last)/1000;last=n;
+ if(t>=D){t=D;playing=false;pb.textContent='▶ تشغيل';ui();return}
+ show(idx(t),true);ui();requestAnimationFrame(tick);
+}
+pb.onclick=function(){
+ if(playing){playing=false;pb.textContent='▶ تشغيل';try{speechSynthesis.cancel()}catch(e){}return}
+ if(t>=D){t=0;cur=-1}
+ playing=true;pb.textContent='⏸ إيقاف مؤقت';last=performance.now();
+ if(cur>=0)speak(S[cur].t);
+ requestAnimationFrame(tick);
+};
+document.getElementById('restart').onclick=function(){
+ try{speechSynthesis.cancel()}catch(e){}
+ t=0;cur=-1;show(0,playing);ui();
+ if(!playing){pb.click()}else{last=performance.now()}
+};
+sb.onclick=function(){sound=!sound;sb.textContent=sound?'🔊 الصوت: مفتوح':'🔇 الصوت: مغلق';if(sound&&playing)speak(S[cur].t);else try{speechSynthesis.cancel()}catch(e){}};
+show(0,false);ui();
+</script>
+</body>
+</html>
